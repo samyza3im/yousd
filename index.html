@@ -1,103 +1,64 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#03030b">
-<title>THE UNIVERSE CHOSE YOU — Yousra</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Six Universes — Yousra</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
-:root{--ink:#f7f2ff;--muted:#a7a2ba;--gold:#e8cba0;--violet:#a99aff;--bg:#03030b}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-#nebula{background:radial-gradient(ellipse at 50% 54%,#18132c 0%,#090817 38%,#03030b 78%)}
-.top{position:fixed;z-index:8;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:25px 5vw;letter-spacing:.22em;font-size:9px;color:#aaa4c0;text-transform:uppercase}
-.top strong{font-weight:400;color:#e8d9c2}.controls{display:flex;gap:10px}.pill{border:1px solid #ffffff25;background:#ffffff08;color:#d8d1e8;padding:9px 13px;border-radius:30px;font:inherit;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(12px)}
-.pill:hover{border-color:#e8cba0aa;color:white}
-.scene{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 22px 55px;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
-.scene.active{opacity:1;visibility:visible}
-.kicker{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
-h1,h2,p{margin:0}h1{font:300 clamp(42px,8vw,104px)/.94 'Cormorant Garamond',serif;letter-spacing:-.035em}
-h2{font:300 clamp(36px,6vw,72px)/1.02 'Cormorant Garamond',serif}
-.subtitle{max-width:460px;margin:24px auto 0;color:#b5afc5;font-size:13px;line-height:1.9;font-weight:300}
-.action{margin-top:38px;border:1px solid #e8cba088;color:#f3e6d1;background:linear-gradient(120deg,#e8cba018,#a99aff12);padding:15px 25px;border-radius:40px;letter-spacing:.2em;text-transform:uppercase;font-size:9px;cursor:pointer;transition:.35s;box-shadow:0 0 35px #a99aff0b}
-.action:hover{background:#e8cba025;box-shadow:0 0 55px #c6a9ff25;transform:translateY(-2px)}
-.input{display:block;margin:28px auto 0;width:min(260px,80vw);background:#ffffff08;border:0;border-bottom:1px solid #d6c7e977;color:white;padding:14px;text-align:center;outline:0;letter-spacing:.3em;font-size:16px}
-.hint{margin-top:14px;color:#716b84;font-size:10px;letter-spacing:.12em}
-.orb-wrap{position:relative;width:min(70vw,400px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 8px;cursor:crosshair}
-.orb{width:43%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff7e6 0%,#e4c9ff 5%,#8d75bc 19%,#292044 44%,#080710 70%);box-shadow:0 0 30px #c5a5ff88,0 0 100px #9a72ff40, inset -15px -20px 35px #000a;animation:float 5s ease-in-out infinite;position:relative}
-.orb:before{content:"";position:absolute;inset:-27%;border:1px solid #d9c4ff44;border-radius:50%;transform:rotateX(72deg) rotateZ(-25deg);box-shadow:0 0 18px #bba1ff33}
-.orb:after{content:"";position:absolute;inset:-48%;border:1px solid #e8cba033;border-radius:50%;transform:rotateX(74deg) rotateZ(42deg)}
-@keyframes float{50%{transform:translateY(-13px) scale(1.025)}}
-.orb-label{position:absolute;bottom:4%;left:0;right:0;font-size:9px;letter-spacing:.35em;color:#b8accf;text-transform:uppercase}
-.letter{max-width:650px;max-height:58vh;overflow:auto;padding:4px 12px;scrollbar-width:thin;scrollbar-color:#8b78ac transparent}
-.letter p{font:300 clamp(17px,2.5vw,23px)/1.65 'Cormorant Garamond',serif;color:#e7e0ef;margin:0 0 18px}
-.signature{font:italic 27px 'Cormorant Garamond',serif;color:var(--gold);margin-top:25px}
-.final-y{font:300 clamp(100px,22vw,260px)/.8 'Cormorant Garamond',serif;color:transparent;background:linear-gradient(145deg,#fff4d8,#c5a9ff 55%,#fff);background-clip:text;filter:drop-shadow(0 0 35px #b9a0ff88);animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{50%{filter:drop-shadow(0 0 70px #b9a0ffcc)}}
-.small{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#aaa1b9;margin-top:28px}
-#flash{position:fixed;inset:0;background:white;z-index:20;opacity:0;pointer-events:none}
-#flash.go{animation:flash .9s ease-out}@keyframes flash{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
-#toast{position:fixed;bottom:24px;left:0;right:0;text-align:center;z-index:10;color:#9e96ad;font-size:10px;letter-spacing:.12em;pointer-events:none}
-@media(max-width:600px){.top{padding:18px 18px}.brand{font-size:8px}.pill{padding:8px 10px;font-size:8px}.scene{padding-top:100px}.letter{max-height:55vh}}
-</style></head>
-<body>
-<div id="nebula"></div><canvas id="space"></canvas><div id="flash"></div>
-<header class="top"><div class="brand"><strong>Y / 2027</strong> &nbsp;—&nbsp; A PRIVATE UNIVERSE</div><div class="controls"><button class="pill" id="lang">EN</button><button class="pill" id="music">♫ MUSIC OFF</button></div></header>
-<section class="scene active" id="s0"><div><div class="kicker" data-fr="Une expérience qui n'existe qu'une fois" data-en="An experience that happens only once">Une expérience qui n'existe qu'une fois</div><h1 data-fr="Il y a quelque part<br>un univers…" data-en="Somewhere out there<br>is a universe…">Il y a quelque part<br>un univers…</h1><p class="subtitle" data-fr="qui attendait simplement que tu arrives. Mais avant de le découvrir, il faut prouver que c'est bien toi." data-en="that was simply waiting for you to arrive. But first, you have to prove it's really you.">qui attendait simplement que tu arrives. Mais avant de le découvrir, il faut prouver que c'est bien toi.</p><input class="input" id="code" placeholder="••••••" autocomplete="off"><div class="hint" data-fr="Un petit secret entre nous." data-en="A little secret between us.">Un petit secret entre nous.</div><button class="action" id="enter" data-fr="Ouvrir le passage" data-en="Enter the universe">Ouvrir le passage</button></div></section>
-<section class="scene" id="s1"><div><div class="kicker" data-fr="Connexion établie" data-en="Connection established">Connexion établie</div><div class="orb-wrap" id="orb"><div class="orb"></div><div class="orb-label" data-fr="Touche l'étoile" data-en="Touch the star">Touche l'étoile</div></div><h2 data-fr="Yousra, regarde<br>ce que tu as réveillé." data-en="Yousra, look<br>what you have awakened.">Yousra, regarde<br>ce que tu as réveillé.</h2><p class="subtitle" data-fr="Ce n'est pas une planète. C'est un monde qui se construit autour d'une seule personne." data-en="This is not a planet. It's a world built around one person.">Ce n'est pas une planète. C'est un monde qui se construit autour d'une seule personne.</p></div></section>
-<section class="scene" id="s2"><div><div class="kicker" data-fr="Au centre de tout" data-en="At the centre of everything">Au centre de tout</div><h2 data-fr="Il y a ton prénom." data-en="There is your name.">Il y a ton prénom.</h2><p class="subtitle" data-fr="Et si toutes ces étoiles avaient attendu le bon moment pour briller ?" data-en="What if all these stars had been waiting for the right moment to shine?">Et si toutes ces étoiles avaient attendu le bon moment pour briller ?</p><button class="action" id="reveal" data-fr="Découvrir le message" data-en="Discover the message">Découvrir le message</button></div></section>
-<section class="scene" id="s3"><div><div class="kicker" data-fr="Un message venu de mon petit univers" data-en="A message from my little universe">Un message venu de mon petit univers</div><div class="letter" id="letter"></div><div class="signature">Samy</div><button class="action" id="last" data-fr="Et ce n'est pas tout…" data-en="And that's not all…">Et ce n'est pas tout…</button></div></section>
-<section class="scene" id="s4"><div><div class="kicker" data-fr="Bonne année, Yousra" data-en="Happy New Year, Yousra">Bonne année, Yousra</div><div class="final-y">Y</div><h2 data-fr="Dans toutes les galaxies,<br>je choisirais encore la tienne." data-en="Across every galaxy,<br>I would still choose yours.">Dans toutes les galaxies,<br>je choisirais encore la tienne.</h2><div class="small">CREATED WITH LOVE · SAMY BOUFTOUH · 2027</div></div></section>
-<div id="toast" data-fr="Déplace ton doigt ou ta souris : l'univers te suit." data-en="Move your finger or mouse: the universe follows you.">Déplace ton doigt ou ta souris : l'univers te suit.</div>
-<audio id="song" preload="auto" loop src="lovesong.mp3"></audio>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400&display=swap');
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 45%,#21183b,#090813 48%,#020208 100%);color:#f8f3ff;font-family:'DM Sans',sans-serif;min-height:100vh;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}.top{position:fixed;z-index:5;top:0;left:0;right:0;padding:20px 5vw;display:flex;justify-content:space-between;color:#c8bfd7;font-size:9px;letter-spacing:.25em;text-transform:uppercase}.top b{color:#efd5a5;font-weight:400}.btn{border:1px solid #ffffff35;background:#ffffff0b;color:#f5e9d3;border-radius:30px;padding:12px 20px;letter-spacing:.15em;font-size:9px;text-transform:uppercase;cursor:pointer}.screen{position:fixed;z-index:2;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:75px 20px 30px}.screen.on{display:flex;animation:arrive 1s ease both}@keyframes arrive{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}.wrap{width:min(700px,100%)}.eyebrow{font-size:9px;letter-spacing:.4em;color:#efd5a5;text-transform:uppercase;margin-bottom:18px}h1,h2{font:300 clamp(42px,8vw,95px)/.96 'Cormorant Garamond',serif;margin:0}h2{font-size:clamp(36px,6vw,66px)}.copy{max-width:500px;margin:20px auto;color:#bcb4ca;font-size:13px;line-height:1.9}.btn.main{margin-top:28px;padding:15px 26px;border-color:#efd5a588;background:linear-gradient(120deg,#b69aff20,#efd5a510);box-shadow:0 0 35px #a88bff19}.input{display:block;margin:24px auto 0;background:#ffffff08;border:0;border-bottom:1px solid #d9c9ef88;color:white;text-align:center;padding:14px;letter-spacing:.3em;outline:0;width:min(260px,80vw);font-size:17px}.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px auto;max-width:540px}.portal{height:125px;border:1px solid #ffffff25;border-radius:18px;background:radial-gradient(circle,#a78bfa2c,transparent 65%),#ffffff06;color:#eee;position:relative;overflow:hidden}.portal:before{content:"";position:absolute;left:50%;top:22px;transform:translateX(-50%);width:55px;height:55px;border:1px solid #d8c5ff88;border-radius:50%;box-shadow:0 0 25px #a78bff66,inset 0 0 20px #a78bff33;animation:spin 8s linear infinite}.portal:after{content:"";position:absolute;top:39px;left:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#b99aff);box-shadow:0 0 20px #b99aff}.portal span{position:absolute;bottom:15px;left:0;right:0;font-size:9px;letter-spacing:.14em;text-transform:uppercase}.portal.done{border-color:#efd5a5aa;background:radial-gradient(circle,#efd5a533,transparent 70%)}.portal:disabled{opacity:.35}@keyframes spin{to{rotate:360deg}}.puzzle{max-width:480px;margin:24px auto 0;padding:24px;border:1px solid #ffffff25;border-radius:20px;background:#ffffff09;backdrop-filter:blur(15px)}.puzzle p{font:300 21px/1.5 'Cormorant Garamond',serif;color:#e9e0f2;margin:0 0 18px}.choices,.memory{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.choice,.memory button{border:1px solid #ffffff35;background:#ffffff0a;color:#eee;border-radius:12px;padding:13px 16px;min-width:60px}.choice:hover,.memory button:hover{border-color:#efd5a5}.feedback{min-height:22px;color:#efd5a5;font-size:10px;letter-spacing:.1em;margin-top:14px}.letter{font:300 160px/.9 'Cormorant Garamond',serif;color:#f3dfb9;text-shadow:0 0 35px #b99aff;animation:pop 1.3s both}@keyframes pop{from{opacity:0;transform:scale(.1) rotate(-25deg);filter:blur(15px)}to{opacity:1;transform:none}}.slots{display:flex;justify-content:center;gap:8px;margin:20px}.slot{width:38px;height:43px;border-bottom:1px solid #efd5a5;color:#efd5a5;font:25px 'Cormorant Garamond',serif}.letterText{white-space:pre-line;max-height:50vh;overflow:auto;text-align:left;font:300 19px/1.65 'Cormorant Garamond',serif;color:#e8e0ef;padding:10px}.bigY{font:300 220px/.8 'Cormorant Garamond',serif;background:linear-gradient(140deg,#fff,#efd5a5,#b69aff);color:transparent;background-clip:text;text-shadow:0 0 45px #a78bff66}#bar{height:2px;background:#efd5a5;width:0;position:fixed;z-index:6;top:56px;left:5vw;transition:1s}#flash{position:fixed;inset:0;background:white;opacity:0;z-index:9;pointer-events:none}#flash.go{animation:flash .8s}@keyframes flash{20%{opacity:.85}100%{opacity:0}}@media(max-width:500px){.portal{height:105px}.portal:before{width:47px;height:47px}.portal:after{top:35px}.portal span{font-size:8px}.puzzle{padding:17px}}
+</style></head><body><canvas id="stars"></canvas><div id="flash"></div><header class="top"><div><b>Y / 2027</b> · SIX WORLDS, ONE SECRET</div><div><button class="btn" id="lang">EN</button> <button class="btn" id="music">♫ MUSIC OFF</button></div></header><div id="bar"></div>
+<section class="screen on" id="intro"><div class="wrap"><div class="eyebrow">Une aventure créée pour une seule personne</div><h1>Six univers.<br>Un secret.</h1><p class="copy">Yousra, ce soir tu ne vas pas simplement visiter un site. Tu vas traverser six mondes. Chacun garde une partie d'un secret. Résous leurs énigmes… et découvre ce qui t'attend au bout du voyage.</p><p class="copy" style="font-size:10px">Aucun code à deviner. Le secret se mérite, univers après univers.</p><button class="btn main" id="start">Entrer dans l'inconnu</button></div></section>
+<section class="screen" id="mapScreen"><div class="wrap"><div class="eyebrow">La carte cosmique</div><h2>Six portes. Six fragments.</h2><p class="copy">Chaque univers cache une énigme. Résous-la pour gagner une lettre. Les portes s'ouvriront les unes après les autres.</p><div class="map" id="map"></div><div class="slots" id="collected"></div></div></section>
+<section class="screen" id="world"><div class="wrap"><div class="eyebrow" id="worldNum"></div><h2 id="worldTitle"></h2><p class="copy" id="worldIntro"></p><div class="puzzle" id="puzzle"></div><div class="feedback" id="feedback"></div><button class="btn main" id="back">Retour à la carte</button></div></section>
+<section class="screen" id="earned"><div class="wrap"><div class="eyebrow">Fragment récupéré</div><div class="letter" id="letter">O</div><h2>Le secret se rapproche.</h2><p class="copy">Une nouvelle lettre a rejoint ta constellation.</p><button class="btn main" id="continue">Continuer le voyage</button></div></section>
+<section class="screen" id="codeScreen"><div class="wrap"><div class="eyebrow">Les six fragments sont réunis</div><h2>Remets le secret dans l'ordre.</h2><div class="slots" id="finalSlots"></div><p class="copy">Tu as trouvé toutes les lettres. Assemble-les pour ouvrir le dernier univers.</p><input class="input" id="finalInput" maxlength="6" placeholder="______"><button class="btn main" id="unlock">Ouvrir le dernier univers</button><div class="feedback" id="finalFeedback"></div></div></section>
+<section class="screen" id="end"><div class="wrap"><div class="eyebrow">Bienvenue dans ton univers, Yousra</div><div class="bigY">Y</div><h2>Parmi toutes les étoiles,<br>c'est toi que je remarque.</h2><p class="copy">Il reste une dernière chose à découvrir…</p><button class="btn main" id="read">Lire ton message</button></div></section>
+<section class="screen" id="letterScreen"><div class="wrap"><div class="eyebrow">Un message de Samy</div><h2>Pour toi, Yousra.</h2><div class="letterText" id="letterText"></div><div style="font:italic 27px 'Cormorant Garamond';color:#efd5a5">Samy</div><p class="eyebrow">CREATED BY SAMY BOUFTOUH · 2027</p></div></section>
+<audio id="song" src="lovesong.mp3" loop></audio>
 <script>
-const $=id=>document.getElementById(id);let en=false,stage=0,musicOn=false;
-const words={
-fr:`Yousra,
+const $=x=>document.getElementById(x),letters='OFOFOF';let solved=[],idx=0,english=false,musicOn=false;
+const data=[
+['L’Univers de la première lumière','The First Light','Trouve la plus petite planète pour réveiller la première lumière.','Find the smallest planet to awaken the first light.'],
+['L’Univers de la flamme silencieuse','The Silent Flame','Je brille sans être une étoile. Je réchauffe, mais je peux disparaître. Qui suis-je ?','I shine without being a star. I can warm you, but I can disappear. What am I?'],
+['L’Univers des échos','The Echo Dimension','Répète la séquence des cristaux : étoile, lune, cristal, étoile.','Repeat the crystal sequence: star, moon, crystal, star.'],
+['L’Univers de la gravité','The Gravity Lab','Résous l’équation qui stabilise ce monde : (4 × 3) − 6 = ?','Solve the equation that stabilizes this world: (4 × 3) − 6 = ?'],
+['L’Archive lunaire','The Moon Archive','Tourne chaque anneau jusqu’à aligner les trois lunes.','Rotate each ring until all three moons align.'],
+['L’Univers du dernier souvenir','The Last Memory','Retrouve l’ordre secret : lune → étoile → cœur.','Find the secret order: moon → star → heart.']];
+const msg=`Yousra,
 
-Je voulais te souhaiter une bonne année d'une façon un peu différente. Alors j'ai imaginé un univers rien que pour toi — un endroit où chaque lumière est là pour te rappeler que tu comptes.
+Si tu es arrivée jusqu'ici, tu as traversé six univers pour découvrir six petites lettres. Mais le plus beau dans ce voyage, ce n'était pas le secret à trouver : c'était d'imaginer ton sourire en découvrant chaque monde.
 
-Ça ne fait pas longtemps que nos chemins se sont croisés, mais je suis vraiment heureux que tu sois entrée dans ma vie. J'aime nos petits moments, nos conversations, tes expressions et tous ces détails qui te rendent unique.
+Je voulais te souhaiter une bonne année d'une façon qui sorte un peu de l'ordinaire. Ça ne fait pas longtemps que nos chemins se sont croisés, mais je suis vraiment heureux que tu sois entrée dans ma vie. J'aime nos conversations, nos petits moments, tes expressions et ces détails qui te rendent unique.
 
-Je ne sais pas tout ce que cette nouvelle année nous réserve. Mais je te souhaite de rire beaucoup, de réussir ce qui te tient à cœur, de garder cette belle lumière en toi et de ne jamais douter de ta valeur.
+Je ne sais pas ce que cette nouvelle année nous réserve, mais je te souhaite de rire beaucoup, de réussir ce qui te tient à cœur, de garder ta lumière et de ne jamais oublier à quel point tu es précieuse.
 
-Et si un jour tu te demandes si quelqu'un pense à toi avec le sourire… tu connais déjà la réponse.
+Bonne année, Yousra. Merci d'avoir traversé mon univers.`;
+const msgEn=`Yousra,
 
-Bonne année, Yousra. Que ton univers soit aussi beau que toi.`,
-en:`Yousra,
+If you made it this far, you crossed six universes to find six little letters. But the best part of this journey was imagining your smile as you discovered each world.
 
-I wanted to wish you a happy new year in a different way. So I imagined a universe just for you — a place where every light is here to remind you that you matter.
+I wanted to wish you a happy new year in a way that felt different. It hasn't been long since our paths crossed, but I'm genuinely happy you came into my life. I love our conversations, our little moments, your expressions, and all the details that make you unique.
 
-It hasn't been long since our paths crossed, but I'm genuinely happy you came into my life. I love our little moments, our conversations, your expressions, and all the tiny details that make you one of a kind.
+I don't know what this new year has in store, but I wish you endless reasons to laugh, success in everything close to your heart, and a light inside you that never fades.
 
-I don't know everything this new year will bring. But I wish you endless reasons to laugh, success in everything close to your heart, and the strength to never forget how special you are.
-
-And if one day you wonder whether someone is thinking of you with a smile… you already know the answer.
-
-Happy New Year, Yousra. May your universe be as beautiful as you are.`};
-function show(n){stage=n;document.querySelectorAll('.scene').forEach((s,i)=>s.classList.toggle('active',i===n));$('toast').style.opacity=n===4?0:1}
-function translate(){document.querySelectorAll('[data-fr]').forEach(el=>{el.innerHTML=el.dataset[en?'en':'fr']});$('lang').textContent=en?'FR':'EN';$('letter').innerHTML=words[en?'en':'fr'].replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>')}
-$('lang').onclick=()=>{en=!en;translate()};
-$('enter').onclick=()=>{if($('code').value.trim().toLowerCase()!=='ofofof'){ $('code').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],350);$('code').style.borderColor='#d77c9d';return}show(1);$('toast').style.opacity=0};
-$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
-$('orb').onclick=()=>{ $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');show(2);burst()};
-$('reveal').onclick=()=>{show(3);$('letter').innerHTML=words[en?'en':'fr'].replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');play()};
-$('last').onclick=()=>{show(4);burst(180)};
-async function play(){try{await $('song').play();musicOn=true;$('music').textContent='♫ MUSIC ON'}catch(e){$('music').textContent='♫ ADD MP3';$('toast').textContent=en?'Add your own lovesong.mp3 beside index.html':'Ajoute ton fichier audio lovesong.mp3 à côté de index.html';$('toast').style.opacity=1}}
-$('music').onclick=async()=>{if(musicOn){$('song').pause();musicOn=false;$('music').textContent='♫ MUSIC OFF'}else await play()};
-translate();
-
-// Procedural 3D-feeling starfield: depth, parallax, orbiting dust and touch response.
-const c=$('space'),ctx=c.getContext('2d');let W,H,D,stars=[],mx=0,my=0,tx=0,ty=0,t=0,bursts=[];
-function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.floor(W*H/1900)},()=>({x:Math.random()*W,y:Math.random()*H,z:.2+Math.random()*.8,r:.3+Math.random()*1.2,p:Math.random()*6.28}))}
-addEventListener('resize',resize);resize();
-function pointer(x,y){tx=(x/W-.5)*2;ty=(y/H-.5)*2}addEventListener('pointermove',e=>pointer(e.clientX,e.clientY));addEventListener('touchmove',e=>{if(e.touches[0])pointer(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-function burst(count=70){let x=W/2,y=H/2;for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*5;bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,h:Math.random()<.5?42:265})}}
-function draw(){t+=.012;mx+=(tx-mx)*.025;my+=(ty-my)*.025;ctx.clearRect(0,0,W,H);
-let cx=W/2,cy=H/2;
-stars.forEach(s=>{let x=s.x+mx*s.z*34,y=s.y+my*s.z*34;let tw=.35+.65*Math.sin(t*2+s.p);ctx.beginPath();ctx.fillStyle=`rgba(232,220,255,${tw*s.z})`;ctx.arc(x,y,s.r*s.z*(.7+tw*.5),0,Math.PI*2);ctx.fill();if(s.z>.75&&tw>.97){ctx.strokeStyle=`rgba(240,220,255,${tw*.25})`;ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke()}});
-if(stage>0){for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(cx+mx*20,cy+my*15,110+k*36,35+k*14,t*.15+k*1.2,0,Math.PI*2);ctx.strokeStyle=`rgba(${k===1?'232,203,160':'169,154,255'},${.1+k*.025})`;ctx.lineWidth=1;ctx.stroke()}}
-bursts=bursts.filter(p=>p.life>0);bursts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;p.vy+=.015;p.life-=.012;ctx.fillStyle=`hsla(${p.h},75%,82%,${p.life})`;ctx.fillRect(p.x,p.y,2,2)});
-requestAnimationFrame(draw)}draw();
+Happy New Year, Yousra. Thank you for travelling through my universe.`;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('bar').style.width=(solved.length/6*100)+'%'}
+function t(a,b){return english?b:a}
+function map(){ $('map').innerHTML='';data.forEach((d,i)=>{let b=document.createElement('button');b.className='portal';b.innerHTML=`<span>${solved.includes(i)?'✦':'◌'} ${t('Univers','Universe')} ${i+1}${solved.includes(i)?' · '+letters[i]:''}</span>`;b.disabled=i>0&&!solved.includes(i)&&!solved.includes(i-1);b.onclick=()=>openWorld(i);$('map').appendChild(b)});$('collected').innerHTML=data.map((d,i)=>`<div class="slot">${solved.includes(i)?letters[i]:'·'}</div>`).join('')}
+function openWorld(i){idx=i;$('worldNum').textContent='UNIVERSE 0'+(i+1)+' / 06';$('worldTitle').textContent=t(data[i][0],data[i][1]);$('worldIntro').textContent=t(data[i][2],data[i][3]);$('feedback').textContent='';puzzle(i);show('world')}
+function win(){if(solved.includes(idx))return;solved.push(idx);$('letter').textContent=letters[idx];$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');show('earned');burst(100)}
+function wrong(){$('feedback').textContent=t('Pas encore… réessaie.','Not quite… try again.')}
+function puzzle(i){let p=$('puzzle');
+if(i===0){p.innerHTML='<p>'+t('Quelle planète est la plus petite ?','Which planet is the smallest?')+'</p><div class="choices"><button class="choice">◉ Géante</button><button class="choice">● Moyenne</button><button class="choice" id="right">· Minuscule</button></div>';p.querySelector('#right').onclick=win;p.querySelectorAll('.choice:not(#right)').forEach(b=>b.onclick=wrong)}
+if(i===1){p.innerHTML='<p>'+t(data[i][2],data[i][3])+'</p><div class="choices"><button class="choice" id="right">🔥 '+t('La flamme','The flame')+'</button><button class="choice" id="wrong">◆ '+t('La pierre','The stone')+'</button><button class="choice" id="wrong2">〰 '+t('Le vent','The wind')+'</button></div>';p.querySelector('#right').onclick=win;p.querySelectorAll('#wrong,#wrong2').forEach(b=>b.onclick=wrong)}
+if(i===2){let seq=[0,1,2,0],n=0;p.innerHTML='<p>'+t(data[i][2],data[i][3])+'</p><div class="symbols" style="font-size:30px;letter-spacing:15px">✦ ☾ ◇ ✦</div><div class="memory"><button data-v="0">✦</button><button data-v="1">☾</button><button data-v="2">◇</button></div>';p.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.v===seq[n]){n++;$('feedback').textContent=n+'/4';if(n===4)win()}else{n=0;wrong()}})}
+if(i===3){p.innerHTML='<p>'+t(data[i][2],data[i][3])+'</p><div class="choices">'+[5,6,7,8].map(x=>`<button class="choice" data-v="${x}">${x}</button>`).join('')+'</div>';p.querySelectorAll('button').forEach(b=>b.onclick=()=>+b.dataset.v===6?win():wrong())}
+if(i===4){let v=[0,2,1];p.innerHTML='<p>'+t(data[i][2],data[i][3])+'</p><div class="memory">'+v.map((x,j)=>`<button data-i="${j}">${['☾','✦','♡'][x]}</button>`).join('')+'</div><div class="feedback">'+t('Appuie sur chaque anneau pour le faire tourner.','Tap each ring to rotate it.')+'</div>';p.querySelectorAll('button').forEach(b=>b.onclick=()=>{let j=+b.dataset.i;v[j]=(v[j]+1)%3;b.textContent=['☾','✦','♡'][v[j]];if(v.every(x=>x===0))win()})}
+if(i===5){let seq=['☾','✦','♡'],n=0;p.innerHTML='<p>'+t(data[i][2],data[i][3])+'</p><div class="symbols">☾ → ✦ → ♡</div><div class="memory">'+['♡','☾','✦'].map(x=>`<button data-v="${x}">${x}</button>`).join('')+'</div>';p.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.v===seq[n]){n++;$('feedback').textContent=n+'/3';if(n===3)win()}else{n=0;wrong()}})}
+}
+$('start').onclick=()=>{map();show('mapScreen')};$('back').onclick=()=>{map();show('mapScreen')};$('continue').onclick=()=>{map();show(solved.length===6?'codeScreen':'mapScreen');$('finalSlots').innerHTML=letters.split('').map(x=>`<div class="slot">${x}</div>`).join('')};
+$('unlock').onclick=()=>{if($('finalInput').value.toUpperCase()==='OFOFOF'){show('end');burst(180);play()}else $('finalFeedback').textContent=t('Les lettres ne sont pas dans le bon ordre…','The letters are not in the right order…')};
+$('read').onclick=()=>{$('letterText').textContent=english?msgEn:msg;show('letterScreen')};
+$('lang').onclick=()=>{english=!english;$('lang').textContent=english?'FR':'EN';if($('letterText').textContent)$('letterText').textContent=english?msgEn:msg};
+async function play(){try{await $('song').play();musicOn=true;$('music').textContent='♫ MUSIC ON'}catch(e){$('music').textContent='♫ ADD MP3'}}
+$('music').onclick=()=>{if(musicOn){$('song').pause();musicOn=false;$('music').textContent='♫ MUSIC OFF'}else play()};
+// Stars with touch / mouse parallax and cinematic bursts
+let c=$('stars'),ctx=c.getContext('2d'),W,H,stars=[],parts=[],mx=0,my=0,tx=0,ty=0;
+function resize(){W=innerWidth;H=innerHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.floor(W*H/1500)},()=>({x:Math.random()*W,y:Math.random()*H,z:.2+Math.random()*.8,r:.3+Math.random()*1.3,p:Math.random()*6}))}addEventListener('resize',resize);resize();function pointer(x,y){tx=(x/W-.5)*2;ty=(y/H-.5)*2}addEventListener('pointermove',e=>pointer(e.clientX,e.clientY));addEventListener('touchmove',e=>{if(e.touches[0])pointer(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});function burst(n){for(let i=0;i<n;i++){let a=Math.random()*6.28,v=1+Math.random()*7;parts.push({x:W/2,y:H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}}let tm=0;function draw(){tm+=.01;mx+=(tx-mx)*.03;my+=(ty-my)*.03;ctx.clearRect(0,0,W,H);stars.forEach(s=>{let a=.3+.7*Math.sin(tm*2+s.p);ctx.fillStyle=`rgba(226,218,255,${a*s.z})`;ctx.beginPath();ctx.arc(s.x+mx*s.z*40,s.y+my*s.z*40,s.r*s.z,0,6.28);ctx.fill()});parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;p.l-=.012;ctx.fillStyle=`rgba(240,215,167,${p.l})`;ctx.fillRect(p.x,p.y,2,2)});requestAnimationFrame(draw)}draw();
 </script></body></html>
