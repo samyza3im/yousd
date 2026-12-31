@@ -4,738 +4,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Secret for Yousra ♡</title>
+<title>For Yousra ♡</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
 
-:root {
-  --gold:#d9bd83;
-  --cream:#f5ead7;
-  --dark:#080b13;
-}
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% 30%,#253047 0%,#111827 42%,#080b13 85%);
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; color:#f8eee0;
+  background:radial-gradient(ellipse at top,#26334d,#101725 65%,#080d17);
+  font-family:'DM Sans',sans-serif; text-align:center;
   overflow-x:hidden;
 }
-
-#stars {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
+.container{width:min(92%,650px);margin:auto;padding:35px 0 60px}
+.language{
+  position:absolute;right:18px;top:18px;
+  border:1px solid #c9a66b;background:transparent;
+  color:#e8c98e;padding:9px 16px;border-radius:25px;
+  cursor:pointer
 }
-
-.screen {
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:30px 20px;
-  text-align:center;
-  position:relative;
-  z-index:2;
+.small{color:#c9a66b;letter-spacing:4px;font-size:11px;text-transform:uppercase}
+h1{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(42px,9vw,68px);
+  font-weight:500;margin:20px 0 10px
 }
-
-.small-title {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:10px;
-  text-transform:uppercase;
+.subtitle{color:#c4c4c8;font-size:14px;line-height:1.8}
+.panel{
+  margin:35px auto 0;padding:30px 22px;
+  border:1px solid rgba(218,184,125,.3);
+  background:rgba(255,255,255,.045);
+  border-radius:22px;box-shadow:0 20px 70px #0005;
 }
-
-h1 {
+input{
+  width:100%;max-width:300px;padding:14px 18px;
+  border-radius:30px;border:1px solid #c9a66b;
+  background:#111a29;color:white;text-align:center;
+  font-size:16px;outline:none;margin:15px 0
+}
+button.action{
+  border:0;border-radius:30px;padding:13px 25px;
+  background:linear-gradient(135deg,#e6c58d,#ad8149);
+  color:#172033;font-weight:600;cursor:pointer;
+  transition:.25s
+}
+button.action:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.hint{font-size:12px;color:#a9aab2;margin-top:15px}
+#error{color:#ff9e9e;font-size:13px;min-height:20px}
+#giftArea{display:none}
+.gift{
+  font-size:100px;cursor:pointer;display:inline-block;
+  margin:25px auto 10px;filter:drop-shadow(0 10px 20px #0008);
+  transition:transform .3s
+}
+.gift:hover{transform:scale(1.08) rotate(-4deg)}
+.giftText{color:#e6c58d;font-size:14px}
+#letter{
+  display:none;margin:30px auto 0;padding:30px 25px;
+  background:#f6eddf;color:#332b27;border-radius:5px;
+  text-align:left;box-shadow:0 20px 60px #0007;
+  animation:openLetter 1s ease both
+}
+#letter h2{
   font-family:'Cormorant Garamond',serif;
-  font-size:clamp(48px,12vw,82px);
-  font-weight:400;
-  margin:20px 0 8px;
-  letter-spacing:2px;
+  font-size:35px;text-align:center;color:#765332;font-weight:600
 }
-
-.subtitle {
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:20px;
-  color:#c9c4c0;
+#letter p{font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.65}
+.signature{text-align:right;font-style:italic;font-size:22px!important}
+.music-control{margin-top:22px}
+.music-control button{
+  background:transparent;border:1px solid #c9a66b;color:#e8c98e;
+  border-radius:25px;padding:10px 20px;cursor:pointer
 }
-
-.line {
-  width:55px;
-  height:1px;
-  background:var(--gold);
-  margin:30px auto;
+#musicStatus{font-size:12px;color:#b6b6bd;margin-top:10px}
+@keyframes openLetter{
+  from{opacity:0;transform:translateY(25px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
-
-/* SECRET LOCK */
-
-.lock-card {
-  width:min(390px,100%);
-  padding:35px 25px;
-  margin-top:25px;
-  background:linear-gradient(145deg,#ffffff0c,#ffffff03);
-  border:1px solid #d9bd8333;
-  border-radius:18px;
-  box-shadow:0 25px 80px #0005;
-  backdrop-filter:blur(15px);
+.heart{
+  position:fixed;bottom:-30px;pointer-events:none;
+  animation:floatUp 5s linear forwards;z-index:5
 }
-
-.key-icon {
-  font-size:35px;
-  color:var(--gold);
-  margin-bottom:20px;
+@keyframes floatUp{
+  to{transform:translateY(-110vh) rotate(30deg);opacity:0}
 }
-
-.lock-card h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:30px;
-  font-weight:400;
-}
-
-.lock-card p {
-  color:#aeb4c2;
-  font-size:13px;
-  line-height:1.8;
-}
-
-input {
-  width:100%;
-  margin-top:20px;
-  background:#ffffff08;
-  border:1px solid #d9bd8366;
-  border-radius:8px;
-  padding:16px;
-  color:white;
-  text-align:center;
-  outline:none;
-  font-size:16px;
-  letter-spacing:4px;
-}
-
-input:focus {
-  border-color:var(--gold);
-}
-
-button {
-  cursor:pointer;
-  font-family:'DM Sans',sans-serif;
-  letter-spacing:2px;
-  font-size:10px;
-  text-transform:uppercase;
-}
-
-.unlock-btn {
-  width:100%;
-  margin-top:15px;
-  padding:17px;
-  border:0;
-  border-radius:8px;
-  color:#17130d;
-  background:linear-gradient(120deg,#b99760,#f0d9a6);
-  transition:.3s;
-}
-
-.unlock-btn:hover {
-  transform:translateY(-3px);
-  box-shadow:0 8px 30px #d9bd8344;
-}
-
-.error {
-  color:#e99a9a!important;
-  min-height:20px;
-}
-
-/* GIFT BOX */
-
-#gift {
-  display:none;
-  margin:35px auto;
-  cursor:pointer;
-  animation:fadeUp 1s forwards;
-}
-
-.gift-box {
-  width:155px;
-  height:125px;
-  margin:0 auto;
-  position:relative;
-  filter:drop-shadow(0 15px 30px #0008);
-}
-
-.box-body {
-  position:absolute;
-  bottom:0;
-  width:155px;
-  height:100px;
-  background:linear-gradient(120deg,#9c7550,#d4ae73,#8b6243);
-  border:1px solid #f0d9a6;
-}
-
-.box-body:before {
-  content:"";
-  position:absolute;
-  left:65px;
-  height:100%;
-  width:25px;
-  background:#e6d2a6;
-}
-
-.box-lid {
-  position:absolute;
-  top:15px;
-  left:-9px;
-  width:173px;
-  height:25px;
-  background:linear-gradient(120deg,#e0bd80,#9e774b);
-  border:1px solid #f5dca8;
-  transition:transform 1s ease;
-  transform-origin:left bottom;
-  z-index:2;
-}
-
-.ribbon {
-  position:absolute;
-  width:30px;
-  height:55px;
-  border:5px solid #f2d8a5;
-  border-radius:50%;
-  top:-25px;
-  left:60px;
-  transform:rotate(-20deg);
-}
-
-.gift-box.open .box-lid {
-  transform:translate(35px,-90px) rotate(-30deg);
-}
-
-#giftHint {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:3px;
-  margin-top:22px;
-}
-
-/* LETTER */
-
-#letter {
-  display:none;
-  width:min(700px,100%);
-  margin:35px auto;
-  animation:fadeUp 1.5s ease forwards;
-}
-
-.letter-paper {
-  position:relative;
-  background:linear-gradient(145deg,#fff9ed,#eee0c8);
-  color:#40332e;
-  padding:clamp(30px,7vw,65px);
-  text-align:left;
-  box-shadow:0 30px 90px #0008;
-  border:1px solid #fff;
-}
-
-.letter-paper:before {
-  content:"";
-  position:absolute;
-  inset:10px;
-  border:1px solid #c9ac83;
-  pointer-events:none;
-}
-
-.letter-top {
-  text-align:center;
-  color:#98764d;
-  font-size:10px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-}
-
-.letter-paper h2 {
-  text-align:center;
-  font-family:'Cormorant Garamond',serif;
-  font-size:38px;
-  font-weight:400;
-  color:#79534a;
-  margin:25px 0 35px;
-}
-
-#message p {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(19px,4vw,22px);
-  line-height:1.85;
-  margin-bottom:20px;
-}
-
-.signature {
-  text-align:right;
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:24px;
-  color:#966c65;
-  margin-top:40px;
-}
-
-.final {
-  font-family:'Cormorant Garamond',serif;
-  font-size:28px;
-  font-style:italic;
-  color:var(--gold);
-  margin:40px 0;
-  text-align:center;
-}
-
-.music-status {
-  color:#c5b89f;
-  font-size:11px;
-  letter-spacing:2px;
-  margin-top:20px;
-}
-
-@keyframes fadeUp {
-  from {opacity:0;transform:translateY(25px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-.heart {
-  position:fixed;
-  bottom:-30px;
-  color:#e6c6a1;
-  animation:float 7s linear forwards;
-  z-index:10;
-  pointer-events:none;
-}
-
-@keyframes float {
-  to {
-    transform:translateY(-110vh) rotate(40deg);
-    opacity:0;
-  }
-}
-
-#fireworks {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:8;
-}
-
-footer {
-  color:#777e8b;
-  font-size:9px;
-  letter-spacing:3px;
-  margin-top:45px;
-}
-
-@media(max-width:480px) {
-  .screen {padding:25px 17px}
-  .letter-paper {padding:35px 25px}
-}
+footer{margin-top:45px;color:#777f8c;font-size:11px;letter-spacing:2px}
 </style>
 </head>
 
 <body>
+<button class="language" id="languageBtn" onclick="toggleLanguage()">English</button>
 
-<canvas id="stars"></canvas>
-<canvas id="fireworks"></canvas>
-
-<audio id="music" src="lovesong.mp3" preload="auto"></audio>
-
-<!-- SECRET SCREEN -->
-
-<section class="screen" id="secret">
-
-  <div class="small-title">December 31 · 2026</div>
-
-  <h1>Yousra.</h1>
-
-  <div class="subtitle">
-    Someone has prepared something for you.
+<div class="container">
+  <div class="small" id="topLabel">Une petite surprise pour toi</div>
+  <h1 id="mainTitle">Pour Yousra ♡</h1>
+  <div class="subtitle" id="subtitle">
+    Il y a quelque chose qui t'attend ici…<br>
+    Mais tu dois d'abord trouver la clé.
   </div>
 
-  <div class="line"></div>
-
-  <div class="lock-card">
-
-    <div class="key-icon">♧</div>
-
-    <h2>A little secret...</h2>
-
-    <p>
-      Before you discover your surprise,<br>
-      you need to find the secret expression.
-    </p>
-
-    <p>
-      Indice : une expression que Samy dit
-      beaucoup, beaucoup...
-    </p>
-
-    <form id="unlockForm">
-      <input
-        id="password"
-        type="password"
-        placeholder="Your secret key"
-        autocomplete="off"
-      >
-
-      <button class="unlock-btn" type="submit">
-        Unlock my surprise ♡
-      </button>
-    </form>
-
-    <p class="error" id="error"></p>
-
-  </div>
-
-  <footer>ONLY YOU CAN OPEN THIS</footer>
-
-</section>
-
-<!-- GIFT SCREEN -->
-
-<section class="screen" id="surprise" style="display:none">
-
-  <div class="small-title">You found the secret</div>
-
-  <h1>For you, Yousra</h1>
-
-  <div class="subtitle">
-    A little gift from Samy.
-  </div>
-
-  <div id="gift" onclick="openGift()">
-
-    <div class="gift-box" id="giftBox">
-      <div class="box-body"></div>
-      <div class="box-lid"></div>
-      <div class="ribbon"></div>
-    </div>
-
-    <div id="giftHint">TAP TO OPEN YOUR GIFT ♡</div>
-
-  </div>
-
-  <section id="letter">
-
-    <article class="letter-paper">
-
-      <div class="letter-top">
-        A letter written with love · 2027
-      </div>
-
-      <h2>À ma chère Yousra,</h2>
-
-      <div id="message"></div>
-
-      <div class="signature">
-        Avec beaucoup d'affection,<br>
-        Samy ♡
-      </div>
-
-    </article>
-
-    <div class="final">
-      Our story is just beginning...
-      <br>Happy New Year, Yousra. ♡
-    </div>
-
+  <section class="panel" id="lockPanel">
+    <div style="font-size:35px">✧</div>
+    <h2 id="lockTitle" style="font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:500">
+      Notre petit secret
+    </h2>
+    <p class="subtitle" id="lockDescription">Entre le mot secret pour découvrir ta surprise.</p>
+    <input id="secretInput" type="password" placeholder="Le mot secret..." autocomplete="off">
+    <br>
+    <button class="action" id="unlockBtn" onclick="unlock()">Déverrouiller ♡</button>
+    <p class="hint" id="hint">Indice : une expression que Samy dit souvent.</p>
+    <div id="error"></div>
   </section>
 
-  <footer>MADE ESPECIALLY FOR YOU</footer>
+  <section id="giftArea">
+    <div class="small" id="giftLabel">Ta surprise est prête</div>
+    <div class="gift" onclick="openGift()" role="button" aria-label="Ouvrir le cadeau">🎁</div>
+    <div class="giftText" id="giftText">Clique sur le cadeau pour l'ouvrir ♡</div>
 
-</section>
+    <div id="letter">
+      <h2 id="letterTitle">À ma chère Yousra…</h2>
+      <div id="letterContent">
+        <p>Je ne sais pas vraiment par où commencer, mais je voulais profiter de cette nouvelle année pour t'écrire quelques mots.</p>
+        <p>Ça ne fait qu'un mois que nos chemins se sont rapprochés, et pourtant, tu as déjà pris une place spéciale dans mes journées. J'aime nos conversations, nos petits moments, tes sourires et cette belle sensation que tu m'apportes.</p>
+        <p>Je ne prétends pas savoir ce que l'avenir nous réserve. Mais j'ai envie de profiter de chaque instant avec toi, d'apprendre à te connaître davantage, de te faire sourire et de construire de beaux souvenirs ensemble.</p>
+        <p>Pour cette année 2027, je te souhaite beaucoup de bonheur, de réussite, de santé et surtout mille raisons de sourire. J'espère pouvoir faire partie de quelques-uns de ces beaux moments.</p>
+        <p>Merci d'être entrée dans ma vie. Que cette nouvelle année soit le début de plein de jolies choses pour nous.</p>
+        <p class="signature">Avec toute mon affection,<br>Samy ♡</p>
+      </div>
+    </div>
+
+    <div class="music-control">
+      <button id="musicBtn" onclick="toggleMusic()">Ⅱ Pause la musique</button>
+      <div id="musicStatus">La musique commencera à l'ouverture du cadeau.</div>
+    </div>
+  </section>
+
+  <footer>MADE WITH LOVE · NEW YEAR 2027</footer>
+</div>
+
+<audio id="music" src="lovesong.mp3" preload="auto" loop></audio>
 
 <script>
-
-// SECRET PASSWORD
-
 const SECRET = "ofofof";
-
-const secretScreen = document.getElementById("secret");
-const surpriseScreen = document.getElementById("surprise");
-const music = document.getElementById("music");
-
-document.getElementById("unlockForm")
-.addEventListener("submit", function(e) {
-
-  e.preventDefault();
-
-  const value = document
-    .getElementById("password")
-    .value.trim().toLowerCase();
-
-  if(value !== SECRET) {
-    document.getElementById("error").textContent =
-      "Not quite... Try to remember Samy's expression ♡";
-    return;
-  }
-
-  // Start music from YOUR audio file
-  music.volume = 0.65;
-  music.play().catch(() => {
-    document.getElementById("error").textContent =
-      "Please tap once more to start the music.";
-  });
-
-  secretScreen.style.display = "none";
-  surpriseScreen.style.display = "flex";
-
-  document.getElementById("gift").style.display = "block";
-
-  fireworks();
-
-});
-
-// OPEN GIFT
-
+let isEnglish = false;
 let giftOpened = false;
 
-function openGift() {
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const musicStatus = document.getElementById("musicStatus");
 
+function unlock(){
+  const value = document.getElementById("secretInput").value.trim().toLowerCase();
+  if(value === SECRET){
+    document.getElementById("lockPanel").style.display = "none";
+    document.getElementById("giftArea").style.display = "block";
+    document.getElementById("error").textContent = "";
+    createHearts();
+  }else{
+    document.getElementById("error").textContent = isEnglish
+      ? "That's not the right secret. Try again ♡"
+      : "Ce n'est pas le bon mot secret. Réessaie ♡";
+  }
+}
+
+async function openGift(){
   if(giftOpened) return;
   giftOpened = true;
 
-  document.getElementById("giftBox")
-    .classList.add("open");
+  document.querySelector(".gift").textContent = "💝";
+  document.getElementById("giftText").textContent = isEnglish
+    ? "A little message, just for you…"
+    : "Un petit message, rien que pour toi…";
 
-  document.getElementById("giftHint")
-    .textContent = "A LETTER JUST FOR YOU...";
+  document.getElementById("letter").style.display = "block";
+  createHearts();
 
-  fireworks();
-  hearts();
+  // La lecture démarre après le clic de Yousra : le navigateur l'autorise.
+  try{
+    await music.play();
+    musicBtn.textContent = isEnglish ? "Ⅱ Pause music" : "Ⅱ Pause la musique";
+    musicStatus.textContent = isEnglish ? "Now playing ♡" : "Musique en cours ♡";
+  }catch(error){
+    musicStatus.textContent = isEnglish
+      ? "Music couldn't start. Check that lovesong.mp3 is in the same folder."
+      : "La musique n'a pas démarré. Vérifie que lovesong.mp3 est dans le même dossier.";
+  }
 
-  setTimeout(() => {
+  document.getElementById("letter").scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-    document.getElementById("gift").style.display = "none";
+function toggleMusic(){
+  if(!giftOpened){
+    musicStatus.textContent = isEnglish
+      ? "Open the gift first to start the music."
+      : "Ouvre d'abord le cadeau pour démarrer la musique.";
+    return;
+  }
 
-    const letter = document.getElementById("letter");
-    letter.style.display = "block";
-
-    typeMessage();
-
-    letter.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
+  if(music.paused){
+    music.play().then(()=>{
+      musicBtn.textContent = isEnglish ? "Ⅱ Pause music" : "Ⅱ Pause la musique";
+      musicStatus.textContent = isEnglish ? "Now playing ♡" : "Musique en cours ♡";
+    }).catch(()=>{
+      musicStatus.textContent = isEnglish
+        ? "Unable to play the audio. Check the file."
+        : "Impossible de lire la musique. Vérifie le fichier.";
     });
-
-  },1200);
-
-}
-
-// LOVE LETTER
-
-const paragraphs = [
-
-"Avant que cette année se termine, je voulais prendre un petit moment pour t'écrire quelque chose de spécial.",
-
-"Cela ne fait qu'un mois que tu es entrée dans ma vie, et pourtant, tu as déjà réussi à y prendre une place particulière. C'est incroyable comme une personne peut arriver dans notre quotidien et rendre certains moments plus beaux, certains sourires plus sincères et certaines journées plus agréables.",
-
-"Je ne sais pas ce que l'avenir nous réserve, ni ce que les prochains mois nous apporteront, mais je sais une chose : je suis heureux de t'avoir rencontrée et de pouvoir partager cette petite histoire avec toi.",
-
-"Je ne veux pas te promettre un monde parfait, ni prétendre que je serai toujours parfait. Mais je veux apprendre à te connaître davantage, partager des fous rires avec toi, être présent dans les bons comme dans les mauvais moments et construire quelque chose de beau, avec sincérité, respect et confiance.",
-
-"Pour cette nouvelle année 2027, je te souhaite énormément de bonheur, une bonne santé, de la réussite dans tout ce que tu entreprendras et surtout beaucoup de raisons de sourire.",
-
-"J'espère que cette année nous offrira de magnifiques souvenirs, des moments inoubliables et encore beaucoup de belles surprises ensemble.",
-
-"Merci d'être arrivée dans ma vie. Merci pour les petits moments, les sourires et tout ce qui reste encore à découvrir.",
-
-"Et si je devais faire un seul vœu pour cette nouvelle année, ce serait de continuer à écrire notre histoire, page après page, avec toi.",
-
-"Happy New Year, Yousra. ❤️"
-
-];
-
-function typeMessage() {
-
-  const box = document.getElementById("message");
-
-  let i = 0;
-
-  function next() {
-
-    if(i >= paragraphs.length) return;
-
-    const p = document.createElement("p");
-    box.appendChild(p);
-
-    const sentence = paragraphs[i++];
-    let j = 0;
-
-    const timer = setInterval(() => {
-
-      p.textContent += sentence[j] || "";
-      j++;
-
-      if(j > sentence.length) {
-        clearInterval(timer);
-        setTimeout(next,500);
-      }
-
-    },22);
-
+  }else{
+    music.pause();
+    musicBtn.textContent = isEnglish ? "▶ Resume music" : "▶ Reprendre la musique";
+    musicStatus.textContent = isEnglish ? "Music paused" : "Musique en pause";
   }
-
-  next();
-
 }
 
-// FLOATING HEARTS
-
-function hearts() {
-
-  for(let i=0;i<35;i++) {
-
-    setTimeout(() => {
-
-      const h = document.createElement("div");
-
-      h.className = "heart";
-      h.textContent = "♥";
-      h.style.left = Math.random()*100+"vw";
-      h.style.fontSize = (14+Math.random()*25)+"px";
-
-      document.body.appendChild(h);
-
-      setTimeout(()=>h.remove(),7000);
-
-    },i*160);
-
-  }
-
-}
-
-// FIREWORKS
-
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-
-function resize() {
-  canvas.width = innerWidth;
-  canvas.height = innerHeight;
-}
-
-resize();
-window.addEventListener("resize",resize);
-
-function burst(x,y) {
-
-  const colors = [
-    "#f5d58b",
-    "#ffffff",
-    "#e6b8a2",
-    "#d7c3a0"
-  ];
-
-  for(let i=0;i<90;i++) {
-
-    const angle = Math.random()*Math.PI*2;
-    const speed = 1+Math.random()*5;
-
-    particles.push({
-      x,y,
-      vx:Math.cos(angle)*speed,
-      vy:Math.sin(angle)*speed,
-      life:90,
-      color:colors[Math.floor(Math.random()*colors.length)]
-    });
-
-  }
-
-}
-
-function animate() {
-
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  particles = particles.filter(p=>p.life>0);
-
-  particles.forEach(p=>{
-
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += .035;
-    p.life--;
-
-    ctx.globalAlpha = Math.min(1,p.life/30);
-    ctx.fillStyle = p.color;
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,2,0,Math.PI*2);
-    ctx.fill();
-
-  });
-
-  ctx.globalAlpha = 1;
-
-  if(particles.length) {
-    requestAnimationFrame(animate);
-  }
-
-}
-
-function fireworks() {
-
-  for(let i=0;i<9;i++) {
-
+function createHearts(){
+  for(let i=0;i<14;i++){
     setTimeout(()=>{
-
-      burst(
-        Math.random()*innerWidth,
-        Math.random()*innerHeight*.55
-      );
-
-      animate();
-
-    },i*350);
-
+      const heart=document.createElement("div");
+      heart.className="heart";
+      heart.textContent=["♡","♥","✧","💕"][Math.floor(Math.random()*4)];
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.fontSize=(15+Math.random()*22)+"px";
+      heart.style.color="#e8c98e";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),5000);
+    },i*180);
   }
-
 }
 
-// BACKGROUND STARS
+function toggleLanguage(){
+  isEnglish = !isEnglish;
+  document.documentElement.lang = isEnglish ? "en" : "fr";
+  document.getElementById("languageBtn").textContent = isEnglish ? "Français" : "English";
 
-const stars = document.getElementById("stars");
-const starCtx = stars.getContext("2d");
+  const translations = isEnglish ? {
+    topLabel:"A little surprise for you",
+    mainTitle:"For Yousra ♡",
+    subtitle:"There's something waiting for you here…<br>But first, you have to find the key.",
+    lockTitle:"Our little secret",
+    lockDescription:"Enter the secret word to discover your surprise.",
+    placeholder:"The secret word...",
+    unlock:"Unlock ♡",
+    hint:"Hint: an expression Samy often says.",
+    giftLabel:"Your surprise is ready",
+    giftText:"Click the gift to open it ♡",
+    letterTitle:"My dear Yousra…",
+    musicPause:"Ⅱ Pause music",
+    musicResume:"▶ Resume music",
+    musicStatus:"The music will start when you open the gift."
+  } : {
+    topLabel:"Une petite surprise pour toi",
+    mainTitle:"Pour Yousra ♡",
+    subtitle:"Il y a quelque chose qui t'attend ici…<br>Mais tu dois d'abord trouver la clé.",
+    lockTitle:"Notre petit secret",
+    lockDescription:"Entre le mot secret pour découvrir ta surprise.",
+    placeholder:"Le mot secret...",
+    unlock:"Déverrouiller ♡",
+    hint:"Indice : une expression que Samy dit souvent.",
+    giftLabel:"Ta surprise est prête",
+    giftText:"Clique sur le cadeau pour l'ouvrir ♡",
+    letterTitle:"À ma chère Yousra…",
+    musicPause:"Ⅱ Pause la musique",
+    musicResume:"▶ Reprendre la musique",
+    musicStatus:"La musique commencera à l'ouverture du cadeau."
+  };
 
-function drawStars() {
+  document.getElementById("topLabel").textContent=translations.topLabel;
+  document.getElementById("mainTitle").textContent=translations.mainTitle;
+  document.getElementById("subtitle").innerHTML=translations.subtitle;
+  document.getElementById("lockTitle").textContent=translations.lockTitle;
+  document.getElementById("lockDescription").textContent=translations.lockDescription;
+  document.getElementById("secretInput").placeholder=translations.placeholder;
+  document.getElementById("unlockBtn").textContent=translations.unlock;
+  document.getElementById("hint").textContent=translations.hint;
+  document.getElementById("giftLabel").textContent=translations.giftLabel;
+  document.getElementById("giftText").textContent=giftOpened
+    ? (isEnglish ? "A little message, just for you…" : "Un petit message, rien que pour toi…")
+    : translations.giftText;
+  document.getElementById("letterTitle").textContent=translations.letterTitle;
 
-  stars.width = innerWidth;
-  stars.height = innerHeight;
-
-  for(let i=0;i<130;i++) {
-
-    starCtx.fillStyle =
-      "rgba(255,239,207,"+(Math.random()*.7)+")";
-
-    starCtx.beginPath();
-
-    starCtx.arc(
-      Math.random()*stars.width,
-      Math.random()*stars.height,
-      Math.random()*1.5,
-      0,Math.PI*2
-    );
-
-    starCtx.fill();
-
+  if(!giftOpened){
+    musicStatus.textContent=translations.musicStatus;
+  }else{
+    musicBtn.textContent=music.paused ? translations.musicResume : translations.musicPause;
+    musicStatus.textContent=music.paused
+      ? (isEnglish ? "Music paused" : "Musique en pause")
+      : (isEnglish ? "Now playing ♡" : "Musique en cours ♡");
   }
 
+  document.getElementById("letterContent").innerHTML = isEnglish ? `
+    <p>I don't really know where to begin, but I wanted to take this new year as an opportunity to write you a few words.</p>
+    <p>It's only been a month since our paths came closer, and yet you've already found a special place in my days. I love our conversations, our little moments, your smiles, and the beautiful feeling you bring me.</p>
+    <p>I can't pretend to know what the future holds. But I want to enjoy every moment with you, get to know you better, make you smile, and create beautiful memories together.</p>
+    <p>For 2027, I wish you happiness, success, good health, and a thousand reasons to smile. I hope I can be part of some of those beautiful moments.</p>
+    <p>Thank you for coming into my life. May this new year be the beginning of many lovely things for us.</p>
+    <p class="signature">With all my affection,<br>Samy ♡</p>
+  ` : `
+    <p>Je ne sais pas vraiment par où commencer, mais je voulais profiter de cette nouvelle année pour t'écrire quelques mots.</p>
+    <p>Ça ne fait qu'un mois que nos chemins se sont rapprochés, et pourtant, tu as déjà pris une place spéciale dans mes journées. J'aime nos conversations, nos petits moments, tes sourires et cette belle sensation que tu m'apportes.</p>
+    <p>Je ne prétends pas savoir ce que l'avenir nous réserve. Mais j'ai envie de profiter de chaque instant avec toi, d'apprendre à te connaître davantage, de te faire sourire et de construire de beaux souvenirs ensemble.</p>
+    <p>Pour cette année 2027, je te souhaite beaucoup de bonheur, de réussite, de santé et surtout mille raisons de sourire. J'espère pouvoir faire partie de quelques-uns de ces beaux moments.</p>
+    <p>Merci d'être entrée dans ma vie. Que cette nouvelle année soit le début de plein de jolies choses pour nous.</p>
+    <p class="signature">Avec toute mon affection,<br>Samy ♡</p>
+  `;
 }
 
-drawStars();
-window.addEventListener("resize",drawStars);
-
+document.getElementById("secretInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter") unlock();
+});
 </script>
-
 </body>
 </html>
