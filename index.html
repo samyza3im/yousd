@@ -1,65 +1,103 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10172c"><title>Yousra — A little universe by Samy</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03030b">
+<title>THE UNIVERSE CHOSE YOU — Yousra</title>
 <style>
-:root{--cream:#fbf5e9;--gold:#e8d4a7;--lav:#c9b9ef}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#55517c,#252b4b 40%,#0a1020 85%);color:var(--cream);font-family:"DM Sans",sans-serif;overflow-x:hidden}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{position:relative;width:min(92%,720px);margin:auto;padding:22px 0 55px}
-.nav{display:flex;justify-content:space-between;align-items:center}.brand{font-size:10px;letter-spacing:3px;color:#e0d2f2;text-transform:uppercase}
-button{cursor:pointer}.lang,.control{border:1px solid #d8c8ed80;color:#f5eafa;background:#ffffff0b;border-radius:30px;padding:10px 17px}
-.hero{text-align:center;padding:65px 0 35px}.kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold)}
-h1{font:500 clamp(55px,12vw,90px)/.95 "Cormorant Garamond",serif;margin:22px 0}h1 em{color:#d8c8f2}
-.intro{font-size:13px;line-height:2;color:#d0d1df;font-weight:300}.moon{width:72px;height:72px;border-radius:50%;margin:32px auto;background:radial-gradient(circle at 35% 30%,#fff9e6,#e5d7b7 50%,#a69ac4);box-shadow:0 0 30px #e9dcb777,0 0 90px #b8a9e844;position:relative}.moon:after{content:"";position:absolute;width:68px;height:68px;border-radius:50%;background:#333657;left:20px;top:-8px}
-.glass{background:linear-gradient(145deg,#ffffff14,#ffffff05);border:1px solid #e6d8f144;border-radius:25px;box-shadow:0 24px 90px #0005,inset 0 1px #ffffff18;backdrop-filter:blur(18px)}
-.lock{max-width:500px;margin:auto;padding:30px 22px;text-align:center}.lock h2,.chapter h2{font:500 34px "Cormorant Garamond",serif}.lock p,.chapter p{font-size:12px;color:#c5c5d4;line-height:1.8}
-input{width:min(100%,300px);display:block;margin:20px auto 14px;padding:15px;border:1px solid #d9c9ed80;background:#0c1329;color:white;border-radius:30px;text-align:center;letter-spacing:4px;outline:none}
-.primary{border:0;border-radius:30px;padding:14px 24px;color:#29223a;font-weight:600;background:linear-gradient(120deg,#f5e5c4,#c9b5e8);box-shadow:0 8px 30px #b7a4d744}
-.hint,.status,.tap{font-size:11px!important;color:#b9b6cb!important}.error{color:#ffb9c8;min-height:20px;font-size:12px}
-#experience{display:none;text-align:center;animation:rise .8s both}.chapter{padding:35px 0 10px}.chapter h2{margin:10px 0}
-.gift-area{height:245px;display:grid;place-items:center;perspective:900px}.gift{position:relative;width:176px;height:170px;cursor:pointer;transition:.3s;filter:drop-shadow(0 25px 22px #0007)}.gift:hover{transform:translateY(-7px) rotateY(-5deg)}
-.base{position:absolute;bottom:0;left:14px;width:148px;height:112px;border-radius:5px 5px 14px 14px;background:linear-gradient(110deg,#8c729f,#d6c0e9 50%,#8b739f)}
-.lid{position:absolute;z-index:3;top:42px;left:5px;width:166px;height:37px;border-radius:5px;background:linear-gradient(110deg,#a88fbd,#f0dff5,#9179a6);transition:1s cubic-bezier(.2,.8,.2,1)}
-.ribbon{position:absolute;z-index:4;top:0;left:77px;width:23px;height:160px;background:linear-gradient(90deg,#8c526f,#e9b9d0,#9c5a7d)}
-.bow{position:absolute;z-index:5;top:7px;left:55px;width:68px;height:38px;transition:1s}.bow:before,.bow:after{content:"";position:absolute;width:34px;height:26px;border:8px solid #d48eae;border-radius:60% 60% 8px 60%;transform:rotate(25deg)}.bow:after{left:30px;transform:scaleX(-1) rotate(25deg)}
-.gift.open .lid{transform:translate(20px,-75px) rotate(-18deg)}.gift.open .bow{transform:translate(15px,-75px) rotate(-18deg)}
-.caption{font:italic 22px "Cormorant Garamond",serif;color:#e9d8f4}
-#letter{display:none;max-width:650px;margin:12px auto 0;padding:35px 28px;text-align:left;color:#3e3540;background:linear-gradient(135deg,#fff9ed,#eee4f1);border-radius:5px;box-shadow:0 30px 90px #0008;position:relative;transform-origin:top;animation:unfold 1.2s both}
-#letter:before{content:"";position:absolute;inset:9px;border:1px solid #b7a2bd88;pointer-events:none}
-#letter h2{text-align:center;font:600 39px "Cormorant Garamond",serif;color:#776187;margin:10px 0 22px}#letter p{font:400 19px/1.7 "Cormorant Garamond",serif;margin:0 0 14px}.sign{text-align:right!important;font-style:italic;font-size:23px!important;margin-top:28px!important}
-.controls{margin:24px auto 0}.control{padding:11px 20px}.credits{text-align:center;margin-top:45px;font-size:9px;letter-spacing:3px;color:#9895b2;line-height:2.2}.credits strong{display:block;color:#e3d1ad;font-weight:400}
-.heart{position:fixed;bottom:-25px;z-index:5;pointer-events:none;color:#f0c9df;animation:float 5s linear forwards}.particle{position:fixed;z-index:7;width:5px;height:5px;border-radius:50%;pointer-events:none;animation:burst 1.5s ease-out forwards}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-24deg) translateY(22px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}}@keyframes float{to{transform:translateY(-110vh) rotate(45deg);opacity:0}}@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.05);opacity:0}}
-@media(max-width:480px){.hero{padding-top:55px}#letter{padding:30px 20px}#letter p{font-size:18px}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+:root{--ink:#f7f2ff;--muted:#a7a2ba;--gold:#e8cba0;--violet:#a99aff;--bg:#03030b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#nebula{background:radial-gradient(ellipse at 50% 54%,#18132c 0%,#090817 38%,#03030b 78%)}
+.top{position:fixed;z-index:8;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:25px 5vw;letter-spacing:.22em;font-size:9px;color:#aaa4c0;text-transform:uppercase}
+.top strong{font-weight:400;color:#e8d9c2}.controls{display:flex;gap:10px}.pill{border:1px solid #ffffff25;background:#ffffff08;color:#d8d1e8;padding:9px 13px;border-radius:30px;font:inherit;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(12px)}
+.pill:hover{border-color:#e8cba0aa;color:white}
+.scene{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 22px 55px;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
+.scene.active{opacity:1;visibility:visible}
+.kicker{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1,h2,p{margin:0}h1{font:300 clamp(42px,8vw,104px)/.94 'Cormorant Garamond',serif;letter-spacing:-.035em}
+h2{font:300 clamp(36px,6vw,72px)/1.02 'Cormorant Garamond',serif}
+.subtitle{max-width:460px;margin:24px auto 0;color:#b5afc5;font-size:13px;line-height:1.9;font-weight:300}
+.action{margin-top:38px;border:1px solid #e8cba088;color:#f3e6d1;background:linear-gradient(120deg,#e8cba018,#a99aff12);padding:15px 25px;border-radius:40px;letter-spacing:.2em;text-transform:uppercase;font-size:9px;cursor:pointer;transition:.35s;box-shadow:0 0 35px #a99aff0b}
+.action:hover{background:#e8cba025;box-shadow:0 0 55px #c6a9ff25;transform:translateY(-2px)}
+.input{display:block;margin:28px auto 0;width:min(260px,80vw);background:#ffffff08;border:0;border-bottom:1px solid #d6c7e977;color:white;padding:14px;text-align:center;outline:0;letter-spacing:.3em;font-size:16px}
+.hint{margin-top:14px;color:#716b84;font-size:10px;letter-spacing:.12em}
+.orb-wrap{position:relative;width:min(70vw,400px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 8px;cursor:crosshair}
+.orb{width:43%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff7e6 0%,#e4c9ff 5%,#8d75bc 19%,#292044 44%,#080710 70%);box-shadow:0 0 30px #c5a5ff88,0 0 100px #9a72ff40, inset -15px -20px 35px #000a;animation:float 5s ease-in-out infinite;position:relative}
+.orb:before{content:"";position:absolute;inset:-27%;border:1px solid #d9c4ff44;border-radius:50%;transform:rotateX(72deg) rotateZ(-25deg);box-shadow:0 0 18px #bba1ff33}
+.orb:after{content:"";position:absolute;inset:-48%;border:1px solid #e8cba033;border-radius:50%;transform:rotateX(74deg) rotateZ(42deg)}
+@keyframes float{50%{transform:translateY(-13px) scale(1.025)}}
+.orb-label{position:absolute;bottom:4%;left:0;right:0;font-size:9px;letter-spacing:.35em;color:#b8accf;text-transform:uppercase}
+.letter{max-width:650px;max-height:58vh;overflow:auto;padding:4px 12px;scrollbar-width:thin;scrollbar-color:#8b78ac transparent}
+.letter p{font:300 clamp(17px,2.5vw,23px)/1.65 'Cormorant Garamond',serif;color:#e7e0ef;margin:0 0 18px}
+.signature{font:italic 27px 'Cormorant Garamond',serif;color:var(--gold);margin-top:25px}
+.final-y{font:300 clamp(100px,22vw,260px)/.8 'Cormorant Garamond',serif;color:transparent;background:linear-gradient(145deg,#fff4d8,#c5a9ff 55%,#fff);background-clip:text;filter:drop-shadow(0 0 35px #b9a0ff88);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 70px #b9a0ffcc)}}
+.small{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#aaa1b9;margin-top:28px}
+#flash{position:fixed;inset:0;background:white;z-index:20;opacity:0;pointer-events:none}
+#flash.go{animation:flash .9s ease-out}@keyframes flash{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+#toast{position:fixed;bottom:24px;left:0;right:0;text-align:center;z-index:10;color:#9e96ad;font-size:10px;letter-spacing:.12em;pointer-events:none}
+@media(max-width:600px){.top{padding:18px 18px}.brand{font-size:8px}.pill{padding:8px 10px;font-size:8px}.scene{padding-top:100px}.letter{max-height:55vh}}
 </style></head>
-<body><canvas id="sky"></canvas><main>
-<header class="nav"><div class="brand">A little universe of love</div><button class="lang" id="lang">English</button></header>
-<section class="hero"><div class="kicker" id="kicker">Une surprise sous les étoiles</div><h1 id="title">Pour <em>Yousra</em></h1><div class="intro" id="intro">J'ai préparé un petit univers rien que pour toi.<br>Il suffit de trouver la clé pour y entrer.</div><div class="moon"></div></section>
-<section class="glass lock" id="lock"><div style="font-size:34px;color:#e8d4a7">✧</div><h2 id="lockTitle">Notre petit secret</h2><p id="lockText">Entre le mot secret pour découvrir ce qui t'attend.</p><input id="secret" type="password" placeholder="Le mot secret"><button class="primary" id="unlock">Entrer dans mon univers ♡</button><p class="hint" id="hint">Indice : une expression que Samy dit souvent.</p><div class="error" id="error"></div></section>
-<section id="experience"><div class="chapter"><div class="kicker" id="chapterKicker">Bienvenue dans ton univers</div><h2 id="chapterTitle">Une nuit rien qu'à toi</h2><p id="chapterText">Ferme les yeux une seconde… puis ouvre ton cadeau.</p></div>
-<div class="gift-area"><div class="gift" id="gift" role="button" tabindex="0" aria-label="Ouvrir le cadeau"><div class="lid"></div><div class="base"></div><div class="ribbon"></div><div class="bow"></div></div></div>
-<div class="caption" id="caption">Un petit cadeau, avec beaucoup de tendresse</div><p class="tap" id="tap">Touche le cadeau pour l'ouvrir</p>
-<article id="letter"><div style="text-align:center;color:#a78db7;font-size:26px">✧ ♡ ✧</div><h2 id="letterTitle">À ma chère Yousra…</h2><div id="letterBody"></div></article>
-<div class="controls"><button class="control" id="musicBtn">Ⅱ Pause la musique</button></div><div class="status" id="status">La musique commencera à l'ouverture du cadeau.</div></section>
-<footer class="credits">UNE PETITE ATTENTION, CRÉÉE AVEC LE CŒUR<strong>CREATED BY SAMY BOUFTOUH · 2027</strong>JUST FOR YOUSRA ♡</footer>
-</main><audio id="music" src="lovesong.mp3" preload="auto" loop></audio>
+<body>
+<div id="nebula"></div><canvas id="space"></canvas><div id="flash"></div>
+<header class="top"><div class="brand"><strong>Y / 2027</strong> &nbsp;—&nbsp; A PRIVATE UNIVERSE</div><div class="controls"><button class="pill" id="lang">EN</button><button class="pill" id="music">♫ MUSIC OFF</button></div></header>
+<section class="scene active" id="s0"><div><div class="kicker" data-fr="Une expérience qui n'existe qu'une fois" data-en="An experience that happens only once">Une expérience qui n'existe qu'une fois</div><h1 data-fr="Il y a quelque part<br>un univers…" data-en="Somewhere out there<br>is a universe…">Il y a quelque part<br>un univers…</h1><p class="subtitle" data-fr="qui attendait simplement que tu arrives. Mais avant de le découvrir, il faut prouver que c'est bien toi." data-en="that was simply waiting for you to arrive. But first, you have to prove it's really you.">qui attendait simplement que tu arrives. Mais avant de le découvrir, il faut prouver que c'est bien toi.</p><input class="input" id="code" placeholder="••••••" autocomplete="off"><div class="hint" data-fr="Un petit secret entre nous." data-en="A little secret between us.">Un petit secret entre nous.</div><button class="action" id="enter" data-fr="Ouvrir le passage" data-en="Enter the universe">Ouvrir le passage</button></div></section>
+<section class="scene" id="s1"><div><div class="kicker" data-fr="Connexion établie" data-en="Connection established">Connexion établie</div><div class="orb-wrap" id="orb"><div class="orb"></div><div class="orb-label" data-fr="Touche l'étoile" data-en="Touch the star">Touche l'étoile</div></div><h2 data-fr="Yousra, regarde<br>ce que tu as réveillé." data-en="Yousra, look<br>what you have awakened.">Yousra, regarde<br>ce que tu as réveillé.</h2><p class="subtitle" data-fr="Ce n'est pas une planète. C'est un monde qui se construit autour d'une seule personne." data-en="This is not a planet. It's a world built around one person.">Ce n'est pas une planète. C'est un monde qui se construit autour d'une seule personne.</p></div></section>
+<section class="scene" id="s2"><div><div class="kicker" data-fr="Au centre de tout" data-en="At the centre of everything">Au centre de tout</div><h2 data-fr="Il y a ton prénom." data-en="There is your name.">Il y a ton prénom.</h2><p class="subtitle" data-fr="Et si toutes ces étoiles avaient attendu le bon moment pour briller ?" data-en="What if all these stars had been waiting for the right moment to shine?">Et si toutes ces étoiles avaient attendu le bon moment pour briller ?</p><button class="action" id="reveal" data-fr="Découvrir le message" data-en="Discover the message">Découvrir le message</button></div></section>
+<section class="scene" id="s3"><div><div class="kicker" data-fr="Un message venu de mon petit univers" data-en="A message from my little universe">Un message venu de mon petit univers</div><div class="letter" id="letter"></div><div class="signature">Samy</div><button class="action" id="last" data-fr="Et ce n'est pas tout…" data-en="And that's not all…">Et ce n'est pas tout…</button></div></section>
+<section class="scene" id="s4"><div><div class="kicker" data-fr="Bonne année, Yousra" data-en="Happy New Year, Yousra">Bonne année, Yousra</div><div class="final-y">Y</div><h2 data-fr="Dans toutes les galaxies,<br>je choisirais encore la tienne." data-en="Across every galaxy,<br>I would still choose yours.">Dans toutes les galaxies,<br>je choisirais encore la tienne.</h2><div class="small">CREATED WITH LOVE · SAMY BOUFTOUH · 2027</div></div></section>
+<div id="toast" data-fr="Déplace ton doigt ou ta souris : l'univers te suit." data-en="Move your finger or mouse: the universe follows you.">Déplace ton doigt ou ta souris : l'univers te suit.</div>
+<audio id="song" preload="auto" loop src="lovesong.mp3"></audio>
 <script>
-const SECRET="ofofof",music=document.getElementById("music");let en=false,opened=false;
-const T={
-fr:{k:"Une surprise sous les étoiles",intro:"J'ai préparé un petit univers rien que pour toi.<br>Il suffit de trouver la clé pour y entrer.",lt:"Notre petit secret",ld:"Entre le mot secret pour découvrir ce qui t'attend.",ph:"Le mot secret",un:"Entrer dans mon univers ♡",hint:"Indice : une expression que Samy dit souvent.",err:"Ce n'est pas le bon mot secret. Réessaie ♡",ck:"Bienvenue dans ton univers",ct:"Une nuit rien qu'à toi",cx:"Ferme les yeux une seconde… puis ouvre ton cadeau.",cap:"Un petit cadeau, avec beaucoup de tendresse",tap:"Touche le cadeau pour l'ouvrir",lh:"À ma chère Yousra…",pause:"Ⅱ Pause la musique",resume:"▶ Reprendre la musique",status:"La musique commencera à l'ouverture du cadeau.",playing:"La musique joue pour toi ♡",paused:"Musique en pause",fail:"La musique ne démarre pas. Vérifie lovesong.mp3.",sign:"Avec toute mon affection,",p:["Je voulais que cette nouvelle année commence avec une petite attention qui soit entièrement à toi. Quelque chose de simple, mais préparé avec le cœur.","Ça fait seulement un mois que nos chemins se sont rapprochés, et pourtant tu as déjà pris une place particulière dans mes journées. J'aime nos conversations, nos petits moments, tes sourires et cette belle sensation que tu m'apportes.","Je ne vais pas te promettre un monde parfait. Je veux simplement être sincère avec toi, profiter de chaque instant, apprendre à te connaître encore plus et construire de beaux souvenirs ensemble.","Pour 2027, je te souhaite tout ce qu'il y a de plus beau : du bonheur, de la réussite, de la santé et mille raisons de sourire. J'espère être là pour partager certains de ces sourires avec toi.","Merci d'être entrée dans ma vie. Ce petit univers est ma façon de te dire que je suis heureux de t'avoir rencontrée. Bonne année, Yousra. ♡"]},
-en:{k:"A surprise beneath the stars",intro:"I've made a little universe just for you.<br>Find the key, and step inside.",lt:"Our little secret",ld:"Enter our secret word to discover what's waiting for you.",ph:"The secret word",un:"Enter my universe ♡",hint:"Hint: an expression Samy often says.",err:"That's not the right secret word. Try again ♡",ck:"Welcome to your universe",ct:"A night made just for you",cx:"Close your eyes for a second… then open your gift.",cap:"A little gift, made with tenderness",tap:"Touch the gift to open it",lh:"To my dear Yousra…",pause:"Ⅱ Pause music",resume:"▶ Resume music",status:"The music will start when you open the gift.",playing:"This song is playing just for you ♡",paused:"Music paused",fail:"Music didn't start. Check lovesong.mp3.",sign:"With all my affection,",p:["I wanted this new year to begin with a little gesture that belongs entirely to you. Something simple, but made with all my heart.","It's only been a month since our paths came closer, and yet you've already found a special place in my days. I love our conversations, our little moments, your smiles, and the beautiful feeling you bring me.","I won't promise you a perfect world. I simply want to be sincere with you, enjoy every moment, get to know you even better, and build beautiful memories together.","For 2027, I wish you all the best: happiness, success, good health, and a thousand reasons to smile. I hope I'll be there to share some of those smiles with you.","Thank you for coming into my life. This little universe is my way of saying that I'm happy our paths crossed. Happy New Year, Yousra. ♡"]}
-};
-function render(){let t=en?T.en:T.fr;document.documentElement.lang=en?"en":"fr";document.getElementById("lang").textContent=en?"Français":"English";
-for(let [id,key] of [["kicker","k"],["intro","intro"],["lockTitle","lt"],["lockText","ld"],["unlock","un"],["hint","hint"],["chapterKicker","ck"],["chapterTitle","ct"],["chapterText","cx"],["caption","cap"],["tap","tap"],["letterTitle","lh"]])document.getElementById(id)[key==="intro"?"innerHTML":"textContent"]=t[key];
-document.getElementById("secret").placeholder=t.ph;document.getElementById("letterBody").innerHTML=t.p.map(x=>"<p>"+x+"</p>").join("")+"<p class='sign'>"+t.sign+"<br>Samy ♡</p>";document.getElementById("musicBtn").textContent=music.paused?t.resume:t.pause;document.getElementById("status").textContent=opened?(music.paused?t.paused:t.playing):t.status}
-function unlock(){let t=en?T.en:T.fr;if(document.getElementById("secret").value.trim().toLowerCase()!==SECRET){document.getElementById("error").textContent=t.err;return}document.getElementById("lock").style.display="none";document.getElementById("experience").style.display="block";document.getElementById("experience").scrollIntoView({behavior:"smooth"});hearts(20)}
-async function openGift(){if(opened)return;opened=true;document.getElementById("gift").classList.add("open");hearts(35);fireworks();setTimeout(()=>{let l=document.getElementById("letter");l.style.display="block";l.scrollIntoView({behavior:"smooth",block:"start"})},650);let t=en?T.en:T.fr;try{await music.play();document.getElementById("status").textContent=t.playing;document.getElementById("musicBtn").textContent=t.pause}catch(e){document.getElementById("status").textContent=t.fail}}
-function toggleMusic(){let t=en?T.en:T.fr;if(!opened)return;if(music.paused)music.play().then(()=>{document.getElementById("musicBtn").textContent=t.pause;document.getElementById("status").textContent=t.playing}).catch(()=>document.getElementById("status").textContent=t.fail);else{music.pause();document.getElementById("musicBtn").textContent=t.resume;document.getElementById("status").textContent=t.paused}}
-function hearts(n){for(let i=0;i<n;i++)setTimeout(()=>{let h=document.createElement("span");h.className="heart";h.textContent=["♡","✧","♥","✦"][i%4];h.style.left=Math.random()*100+"vw";h.style.fontSize=14+Math.random()*22+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),5500)},i*100)}
-function fireworks(){for(let b=0;b<7;b++)setTimeout(()=>{let x=12+Math.random()*76,y=12+Math.random()*43;for(let i=0;i<32;i++){let a=i/32*Math.PI*2,d=35+Math.random()*100,p=document.createElement("i");p.className="particle";p.style.left=x+"vw";p.style.top=y+"vh";p.style.background=["#f5dfb4","#e6b8d1","#c9b9f2","#fff"][i%4];p.style.setProperty("--x",Math.cos(a)*d+"px");p.style.setProperty("--y",Math.sin(a)*d+"px");document.body.appendChild(p);setTimeout(()=>p.remove(),1600)}},b*330)}
-const c=document.getElementById("sky"),ctx=c.getContext("2d");let stars=[];function resize(){let d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(160,Math.floor(innerWidth/5))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.3+Math.random()*1.3,p:Math.random()*6,v:.006+Math.random()*.02}))}
-function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(let s of stars){s.p+=s.v;ctx.globalAlpha=.2+.65*(Math.sin(s.p)+1)/2;ctx.fillStyle="#f6e9d5";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(draw)}
-document.getElementById("lang").onclick=()=>{en=!en;render()};document.getElementById("unlock").onclick=unlock;document.getElementById("secret").onkeydown=e=>{if(e.key==="Enter")unlock()};document.getElementById("gift").onclick=openGift;document.getElementById("gift").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift()}};document.getElementById("musicBtn").onclick=toggleMusic;addEventListener("resize",resize);resize();draw();render();
+const $=id=>document.getElementById(id);let en=false,stage=0,musicOn=false;
+const words={
+fr:`Yousra,
+
+Je voulais te souhaiter une bonne année d'une façon un peu différente. Alors j'ai imaginé un univers rien que pour toi — un endroit où chaque lumière est là pour te rappeler que tu comptes.
+
+Ça ne fait pas longtemps que nos chemins se sont croisés, mais je suis vraiment heureux que tu sois entrée dans ma vie. J'aime nos petits moments, nos conversations, tes expressions et tous ces détails qui te rendent unique.
+
+Je ne sais pas tout ce que cette nouvelle année nous réserve. Mais je te souhaite de rire beaucoup, de réussir ce qui te tient à cœur, de garder cette belle lumière en toi et de ne jamais douter de ta valeur.
+
+Et si un jour tu te demandes si quelqu'un pense à toi avec le sourire… tu connais déjà la réponse.
+
+Bonne année, Yousra. Que ton univers soit aussi beau que toi.`,
+en:`Yousra,
+
+I wanted to wish you a happy new year in a different way. So I imagined a universe just for you — a place where every light is here to remind you that you matter.
+
+It hasn't been long since our paths crossed, but I'm genuinely happy you came into my life. I love our little moments, our conversations, your expressions, and all the tiny details that make you one of a kind.
+
+I don't know everything this new year will bring. But I wish you endless reasons to laugh, success in everything close to your heart, and the strength to never forget how special you are.
+
+And if one day you wonder whether someone is thinking of you with a smile… you already know the answer.
+
+Happy New Year, Yousra. May your universe be as beautiful as you are.`};
+function show(n){stage=n;document.querySelectorAll('.scene').forEach((s,i)=>s.classList.toggle('active',i===n));$('toast').style.opacity=n===4?0:1}
+function translate(){document.querySelectorAll('[data-fr]').forEach(el=>{el.innerHTML=el.dataset[en?'en':'fr']});$('lang').textContent=en?'FR':'EN';$('letter').innerHTML=words[en?'en':'fr'].replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>')}
+$('lang').onclick=()=>{en=!en;translate()};
+$('enter').onclick=()=>{if($('code').value.trim().toLowerCase()!=='ofofof'){ $('code').animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],350);$('code').style.borderColor='#d77c9d';return}show(1);$('toast').style.opacity=0};
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('enter').click()});
+$('orb').onclick=()=>{ $('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');show(2);burst()};
+$('reveal').onclick=()=>{show(3);$('letter').innerHTML=words[en?'en':'fr'].replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');play()};
+$('last').onclick=()=>{show(4);burst(180)};
+async function play(){try{await $('song').play();musicOn=true;$('music').textContent='♫ MUSIC ON'}catch(e){$('music').textContent='♫ ADD MP3';$('toast').textContent=en?'Add your own lovesong.mp3 beside index.html':'Ajoute ton fichier audio lovesong.mp3 à côté de index.html';$('toast').style.opacity=1}}
+$('music').onclick=async()=>{if(musicOn){$('song').pause();musicOn=false;$('music').textContent='♫ MUSIC OFF'}else await play()};
+translate();
+
+// Procedural 3D-feeling starfield: depth, parallax, orbiting dust and touch response.
+const c=$('space'),ctx=c.getContext('2d');let W,H,D,stars=[],mx=0,my=0,tx=0,ty=0,t=0,bursts=[];
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.floor(W*H/1900)},()=>({x:Math.random()*W,y:Math.random()*H,z:.2+Math.random()*.8,r:.3+Math.random()*1.2,p:Math.random()*6.28}))}
+addEventListener('resize',resize);resize();
+function pointer(x,y){tx=(x/W-.5)*2;ty=(y/H-.5)*2}addEventListener('pointermove',e=>pointer(e.clientX,e.clientY));addEventListener('touchmove',e=>{if(e.touches[0])pointer(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+function burst(count=70){let x=W/2,y=H/2;for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*5;bursts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,h:Math.random()<.5?42:265})}}
+function draw(){t+=.012;mx+=(tx-mx)*.025;my+=(ty-my)*.025;ctx.clearRect(0,0,W,H);
+let cx=W/2,cy=H/2;
+stars.forEach(s=>{let x=s.x+mx*s.z*34,y=s.y+my*s.z*34;let tw=.35+.65*Math.sin(t*2+s.p);ctx.beginPath();ctx.fillStyle=`rgba(232,220,255,${tw*s.z})`;ctx.arc(x,y,s.r*s.z*(.7+tw*.5),0,Math.PI*2);ctx.fill();if(s.z>.75&&tw>.97){ctx.strokeStyle=`rgba(240,220,255,${tw*.25})`;ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke()}});
+if(stage>0){for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(cx+mx*20,cy+my*15,110+k*36,35+k*14,t*.15+k*1.2,0,Math.PI*2);ctx.strokeStyle=`rgba(${k===1?'232,203,160':'169,154,255'},${.1+k*.025})`;ctx.lineWidth=1;ctx.stroke()}}
+bursts=bursts.filter(p=>p.life>0);bursts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;p.vy+=.015;p.life-=.012;ctx.fillStyle=`hsla(${p.h},75%,82%,${p.life})`;ctx.fillRect(p.x,p.y,2,2)});
+requestAnimationFrame(draw)}draw();
 </script></body></html>
